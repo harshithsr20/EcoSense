@@ -44,7 +44,6 @@
             position: relative;
         }
 
-        /* Ambient Background (Same as main page) */
         body::before {
             content: '';
             position: fixed;
@@ -148,12 +147,11 @@
 
         .btn-login {
             width: 100%;
-            background: linear-gradient(135deg, var(--green-dim, #16a34a), var(--green-core));
+            background: linear-gradient(135deg, #16a34a, var(--green-core));
             color: #fff;
             padding: 14px;
             border-radius: 50px;
             border: none;
-            font-family: 'DM Sans', sans-serif;
             font-weight: 700;
             font-size: 1rem;
             cursor: pointer;
@@ -168,6 +166,52 @@
             filter: brightness(1.1);
         }
 
+        /* --- GOOGLE BUTTON STYLING --- */
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 25px 0;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .divider span {
+            padding: 0 12px;
+        }
+
+        .btn-google {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            padding: 12px;
+            border-radius: 50px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-google:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--green-bright);
+            transform: translateY(-1px);
+        }
+
+        /* ----------------------------- */
+
         .extra-links {
             margin-top: 24px;
             font-size: 0.85rem;
@@ -178,11 +222,6 @@
             color: var(--green-bright);
             text-decoration: none;
             font-weight: 600;
-            transition: opacity 0.2s;
-        }
-
-        .extra-links a:hover {
-            opacity: 0.8;
         }
 
         .back-home {
@@ -195,11 +234,6 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            transition: color 0.2s;
-        }
-
-        .back-home:hover {
-            color: var(--green-bright);
         }
 
         @keyframes fadeIn {
@@ -211,17 +245,6 @@
             to {
                 opacity: 1;
                 transform: translateY(0);
-            }
-        }
-
-        @media (max-width: 480px) {
-            .glass-card {
-                padding: 30px 20px;
-            }
-
-            .back-home {
-                top: 20px;
-                left: 20px;
             }
         }
     </style>
@@ -241,19 +264,37 @@
             <h2>Welcome Back</h2>
             <p class="subtitle">Enter your credentials to access your eco-dashboard.</p>
 
-            <form onsubmit="handleLogin(event)">
+            <form id="login-form">
                 <div class="form-group">
                     <label for="email">Email Address</label>
                     <input type="email" id="email" placeholder="warrior@ecosense.org" required>
                 </div>
-
                 <div class="form-group">
                     <label for="password">Password</label>
                     <input type="password" id="password" placeholder="••••••••" required>
                 </div>
-
                 <button type="submit" class="btn-login">Sign In</button>
             </form>
+
+            <div class="divider"><span>OR</span></div>
+
+            <button type="button" id="google-login-btn" class="btn-google">
+                <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"
+                        fill="#4285F4" />
+                    <path
+                        d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z"
+                        fill="#34A853" />
+                    <path
+                        d="M3.964 10.712c-.18-.54-.282-1.117-.282-1.712s.102-1.173.282-1.712V4.956H.957a9.006 9.006 0 000 8.088l3.007-2.332z"
+                        fill="#FBBC05" />
+                    <path
+                        d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.956L3.964 7.288c.708-2.127 2.692-3.708 5.036-3.708z"
+                        fill="#EA4335" />
+                </svg>
+                Continue with Google
+            </button>
 
             <div class="extra-links">
                 <p>Don't have an account? <a href="#">Create one</a></p>
@@ -263,18 +304,7 @@
         </div>
     </div>
 
-    <script>
-        function handleLogin(e) {
-            e.preventDefault();
-            const email = document.getElementById('email').value;
-            // For demo purposes, we'll just redirect to the main page
-            // and show a simulated success message
-            console.log("Logging in...", email);
-
-            // Redirect back to main page
-            window.location.href = "index.html";
-        }
-    </script>
+    <script type="module" src="Civilian_log.js"></script>
 </body>
 
 </html>
